@@ -1,10 +1,10 @@
 import {describe} from "mocha";
 
 const should = require('chai').should()
-import {SevenRoosterTags, Tags} from "../src"
+import {SevenTagRoster, Tags} from "../src"
 import {expect} from "chai";
 
-const sevenRoosterTagValues = function(tags:Tags):string[] {
+const sevenTagRosterValues = function(tags:Tags):string[] {
     // const isSevenRoosterTag(tag: string): tag is SevenRoosterTags {
     //     return true
     // }
@@ -19,7 +19,7 @@ const sevenRoosterTagValues = function(tags:Tags):string[] {
 
 describe("When using tag types from the library", function (){
     it("should allow empty tags", function () {
-        let result = sevenRoosterTagValues(<Tags>{ Event: ''})
+        let result = sevenTagRosterValues(<Tags>{ Event: ''})
         should.exist(result)
         expect(result).to.eql([])
     })

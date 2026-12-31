@@ -1,8 +1,6 @@
-import {describe} from "mocha";
-
-const should = require('chai').should()
-import {PgnMove, SevenTagRoster, Tags} from "../src"
-import {expect} from "chai";
+import { suite } from "uvu"
+import * as assert from "uvu/assert"
+import { PgnMove, Tags } from "../src"
 
 const sevenTagRosterValues = function(tags:Tags):string[] {
     // const isSevenRoosterTag(tag: string): tag is SevenRoosterTags {
@@ -17,23 +15,22 @@ const sevenTagRosterValues = function(tags:Tags):string[] {
     return []
 }
 
-describe("When using tag types from the library", function (){
-    it("should allow empty tags", function () {
-        let result = sevenTagRosterValues(<Tags>{ Event: ''})
-        should.exist(result)
-        expect(result).to.eql([])
-    })
+const tagTypes = suite("When using tag types from the library")
+tagTypes("should allow empty tags", function () {
+    let result = sevenTagRosterValues(<Tags>{ Event: ''})
+    assert.equal(result, [])
 })
+tagTypes.run()
 
-describe("When using the type of a move", function (){
-    // pgn-parser sets drawOffer only if there is a draw offer. The check is done by the compiler.
-    const move: PgnMove = { moveNumber: 1, notation: { col: "e", row: "4", promotion: null, notation: "e4" },
-        variations: [], nag: [], commentDiag: {}, turn: "w" }
-    it("should allow a move without a draw offer", function () {
-        expect(move.drawOffer).to.eql(undefined)
-    })
-    it("should allow a move with a draw offer", function () {
-        const withOffer: PgnMove = { ...move, drawOffer: true }
-        expect(withOffer.drawOffer).to.eql(true)
-    })
+const moveType = suite("When using the type of a move")
+// pgn-parser sets drawOffer only if there is a draw offer. The check is done by the compiler.
+const move: PgnMove = { moveNumber: 1, notation: { col: "e", row: "4", promotion: null, notation: "e4" },
+    variations: [], nag: [], commentDiag: {}, turn: "w" }
+moveType("should allow a move without a draw offer", function () {
+    assert.is(move.drawOffer, undefined)
 })
+moveType("should allow a move with a draw offer", function () {
+    const withOffer: PgnMove = { ...move, drawOffer: true }
+    assert.is(withOffer.drawOffer, true)
+})
+moveType.run()

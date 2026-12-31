@@ -1,6 +1,6 @@
 import { suite } from "uvu"
 import * as assert from "uvu/assert"
-import { PgnMove, Tags } from "../src"
+import { PgnMove, SevenRoosterTagKeys, SevenRoosterTags, SevenTagRoster, SevenTagRosterKeys, Tags } from "../src"
 
 const sevenTagRosterValues = function(tags:Tags):string[] {
     // const isSevenRoosterTag(tag: string): tag is SevenRoosterTags {
@@ -19,6 +19,12 @@ const tagTypes = suite("When using tag types from the library")
 tagTypes("should allow empty tags", function () {
     let result = sevenTagRosterValues(<Tags>{ Event: ''})
     assert.equal(result, [])
+})
+tagTypes("should still export the old names of the types (up to 1.0.4)", function () {
+    const key: SevenRoosterTagKeys = "Event" as SevenTagRosterKeys
+    const oldTags: SevenRoosterTags = { Event: "e", Site: "s", Round: "1", White: "w", Black: "b", Result: "*" }
+    const newTags: SevenTagRoster = oldTags
+    assert.is(newTags[key], "e")
 })
 tagTypes.run()
 

@@ -1,6 +1,10 @@
 /* From pgn-parser */
 export type SevenTagRosterKeys = 'Event'|'Site'|'Round'|'White'|'Black'|'Result'
 export type SevenTagRoster = { [key in SevenTagRosterKeys]: string } & { Date?: PgnDate }
+/** @deprecated Use `SevenTagRosterKeys`. The old name of 1.0.4 is kept for compatibility. */
+export type SevenRoosterTagKeys = SevenTagRosterKeys
+/** @deprecated Use `SevenTagRoster`. The old name of 1.0.4 is kept for compatibility. */
+export type SevenRoosterTags = SevenTagRoster
 export type PlayerTagKeys = 'WhiteTitle'|'BlackTitle'|'WhiteElo'|'BlackElo'|'WhiteUSCF'|'BlackUSCF'|'WhiteNA'|
     'BlackNA'|'WhiteType'|'BlackType'
 export type EventTagKeys = 'EventSponsor'|'Section'|'Stage'|'Board'

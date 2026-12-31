@@ -29,7 +29,7 @@ export type MessagesObject = { messages: Message[] }
 export type GameComment = { comment?: string, colorArrows?: string[], colorFields?: string[],
     clk?: string, egt?: string, emt?: string, mct?: string, eval?: string }
 export type PgnMove = {
-    drawOffer: boolean;
+    drawOffer?: boolean;
     moveNumber: number,
     notation: { fig?: string | null, strike?: 'x' | null, col: string, row: string, check?: string,
         promotion: string | null, notation: string, disc?: string, drop?: boolean },
